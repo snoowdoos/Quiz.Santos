@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Bíblico</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f0f4f8;
+        color: #333;
+        padding: 30px;
+      }
+      .quiz-container {
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+        margin: auto;
+      }
+      .pergunta {
+        background-color: #dcedc8;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-size: 18px;
+        text-align: center;
+        font-weight: bold;
+      }
+      .resposta {
+        margin-bottom: 10px;
+        background-color: #e3f2fd;
+        padding: 15px;
+        border-radius: 10px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: 0.3s;
+      }
+      .resposta:hover {
+        border-color: #64b5f6;
+        background-color: #bbdefb;
+      }
+      .resposta.correta {
+        background-color: #c8e6c9;
+        border-color: green;
+      }
+      .resposta.errada {
+        background-color: #ffcdd2;
+        border-color: red;
+      }
+      #resultado {
+        margin-top: 20px;
+        font-weight: bold;
+        text-align: center;
+      }
+      .butoes {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 20px;
+      }
+      .botoes button {
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 6px;
+        border: none;
+        background-color: #4caf50;
+        color: white;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+      .botoes button:hover {
+        background-color: #45a049;
+      }
+      .botao-reiniciar {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: #2196f3;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        border-radius: 4px;
+      }
+      .botao-reiniciar:hover {
+        background-color: #218838;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="quiz-container">
+      <div id="pergunta" class="pergunta"></div>
+      <div id="respostas"></div>
+      <div id="resultado"></div>
+      <div class="botoes">
+        <button onclick="proximaPergunta()">Próxima</button>
+        <button onclick="voltarPergunta()">Voltar</button>
+      </div>
+    </div>
+
+    <script>
+      const perguntas = [
+        // As 94 questões estarão aqui!
+        {
+          texto: "Por que Santa Maria Goretti é considerada uma mártir?",
+          alternativas: [
+            {
+              texto: "Porque se recusou a renegar sua fé",
+              correta: false,
+            },
+            {texto: "foi assassinado ao defender sua pureza e castidade, preferindo a morte a ser violentada sexualmente. ", correta: true},
+            {texto: "Porque morreu por sua fé em  cristo", correta: false},
+            {
+              texto: "Porque passou por uma guerra sem perder a fé",
+              correta: false,
+            },
+          ],
+        },
+        {
+          texto:
+            "São Carlo Acutis era especialmente conhecido por documentar qual tema na internet?  ",
+          alternativas: [
+            {texto: "Aparições Marianas", correta: false},
+            {texto: "História de santos e beatos", correta: false},
+            {texto: "Milagres Eucarísticos", correta: true},
+            {texto: "Registros historicos sobre a sagrada escritura", correta: false},
+          ],
+        },
+        {
+          texto: "O que aconteceu com o agressor após o martírio de Maria Goretti?",
+          alternativas: [
+            {texto: "Ele morreu pouco tempo depois", correta: false},
+            {texto: "Ele se converteu e se tornou um religioso, testemunhando sobre a virtude de Maria", correta: true},
+            {texto: "Ele permaneceu na prisão, onde se converteu e se tornou devoto a Maria", correta: false},
+            {texto: "Fugiou para outro país onde recomeçou sua vida ", correta: false},
+          ],
+        },
+        {
+          texto: "São Luís Gonzaga foi membro de qual ordem religiosa?",
+          alternativas: [
+            {texto: "Ordem Franciscana", correta: false},
+            {texto: "Ordem Beneditina", correta: false},
+            {texto: "Companhia de Jesus", correta: true},
+            {texto: "Ordem Dominicana", correta: false},
+          ],
+        },
+        {
+          texto: "Em que século santa Joana D'Arc foi canonizada e se tornou santa da Igreja Católica?  ",
+          alternativas: [
+            {texto: "  Séc. XI ", correta: false},
+            {texto: "  Séc. XV ", correta: false},
+            {texto: " Séc.XXI  ", correta: false},
+            {texto: "Séc. XX", correta: true},
+          ],
+        },
+        {
+          texto: "Qual era a acusação principal usada pelos ingleses para condenar Joana D'Arc?",
+          alternativas: [
+            {texto: "Traição ao rei da França.", correta: false},
+            {texto: "Roubo de relíquias sagradas.", correta: false},
+            {texto: "Prática de bruxaria e heresia.", correta: true},
+            {texto: "Deserção de seu próprio exército.", correta: false},
+          ],
+        },
+        {
+          texto: "O que São Pier Giorgio costumava fazer para ajudar os pobres",
+          alternativas: [
+            {texto: "Dava seu próprio dinheiro, roupas e sapatos", correta: true},
+            {texto: "Construía casas para eles", correta: false},
+            {texto: "Dava comida em grande quantidade", correta: false},
+            {texto: "Dava emprego, no Jornal de seu pai La Stampa", correta: false},
+          ],
+        },
+        {
+          texto: "Qual título São Luiz Gonzaga abriu mão para seguir a vida religiosa?",
+          alternativas: [
+            {texto: "Do seu título de Cavaleiro", correta: false},
+            {texto: "Do seu título de Marquês.", correta: true},
+            {texto: "Do seu título de conde", correta: false},
+            {texto: "Do seu título de visconde", correta: false},
+          ],
+        },
+        {
+          texto: " De qual grupo religioso Pier Giorgio fazia parte?",
+          alternativas: [
+            {texto: "Legião de Maria", correta: false},
+            {texto: "Sociedade de São Vicente de Paulo", correta: false},
+            {
+              texto: "Ação  Católica  e Terceira Ordem Dominicana",
+              correta: true,
+            },
+            {texto: "Movimento de Cursilhos  de Cristandade", correta: false},
+          ],
+        },
+        {
+          texto: "Qual foi o último desejo de são Luiz Gonzaga antes de morrer??",
+          alternativas: [
+            {texto: "Os jovens têm uma única vida e vale a pena usá-la bem", correta: false},
+            {texto: "Ter seu túmulo fosse coberto por rosas", correta: false},
+            {texto: "Ser enterrado em Castiglione delle Stiviere  sua cidade natal", correta: false},
+            {texto: "Receber a sagrada comunhão", correta: true},
+          ],
+        },
+        {
+          texto:
+            "Uma das frases mais famosa frase de Carlo Acutis é : 'A Eucaristia e a minha ______ para o céu'. Complete a frase" ,
+          alternativas: [
+            {texto: "Escada", correta: false},
+            {texto: "Caminhada ", correta: false},
+            {texto: "Autoestrada", correta: true},
+            {texto: "Guia", correta: false},
+          ],
+        },
+        {
+          texto: "Qual foi a guerra em que Joana d'Arc se destacou, liderando o exército francês?"  ,
+          alternativas: [
+            {texto: "A Guerra Civil Inglesa", correta: false},
+            {texto: "A Guerra dos Cem Anos", correta: true},
+            {texto: "A revolução Francesa", correta: false},
+            {texto: "2As Cruzadas", correta: false},
+          ],
+        },
+        {
+          texto: "Com Quantos anos Santa Teresinha do menino Jesus se a A Ordem das Carmelitas Descalças?",
+          alternativas: [
+            {texto: "19 anos", correta: false},
+            {texto: "16 anos", correta: false},
+            {texto: "15 anos", correta: true},
+            {texto: "24 anos", correta: false},
+          ],
+        },
+        {
+          texto:
+            "Qual era o nome de batismo de São Francisco? ",
+          alternativas: [
+            {texto: "Giovanni di Bernardone", correta: true},
+            {texto: "Giuseppe Ross", correta: false},
+            {texto: "Pedro Bernardo", correta: false},
+            {texto: "Benedito de Assis", correta: false},
+          ],
+        },
+        {
+          texto: "Qual era a sua famosa 'pequena via' para a santidade?",
+          alternativas: [
+            {texto: "Pregação em lugares distantes e difíceis.", correta: false},
+            {texto: "Viver grandes e difíceis atos de penitência.", correta: false},
+            {texto: "Realizar pequenas tarefas do dia a dia com amor e perfeição.", correta: true},
+            {texto: "Fazer grandes milagres e curas.", correta: false},
+          ],
+        },
+        {
+          texto: "Por que São Pier Giorgio é conhecido como o 'homem das 8 bem-aventuranças ' ?",
+          alternativas: [
+            {texto: "Porque ele leu as bem-aventuranças, ensinadas por cristo", correta: false},
+            {texto: "Porque ele viveu todas as bem-aventuranças", correta: true},
+            {texto: "Porque ele foi beatificado dia oito", correta: false},
+            {texto: "Ele escreveu oito livros sobre bem-aventurança ", correta: false},
+          ],
+        },
+        {
+          texto: "Qual era o seu famoso desejo de derramar 'uma chuva de...' sobre a Terra após a sua morte?",
+          alternativas: [
+            {texto: "Intercessões", correta: false},
+            {texto: "Bênçãos", correta: false},
+            {texto: "Milagres", correta: false},
+            {texto: "Rosas", correta: true},
+          ],
+        },
+        {
+          texto: "Qual foi a ordem religiosa que São francisco fundou, dedicada à pobreza e ao serviço?",
+          alternativas: [
+            {texto: " A Ordem dos Jesuítas", correta: false},
+            {texto: "Ordem monástica", correta: false},
+            {texto: "A Ordem dos Frades Menores", correta: true},
+            {texto: "A Ordem dos Franciscanos ", correta: false},
+          ],
+        },
+        {
+          texto: "Quem foi o primeiro mártir cristão?",
+          alternativas: [
+            {texto: "Santo Estevão", correta: true},
+            {texto: "São Pedro", correta: false},
+            {texto: "Martires de Lyon", correta: false},
+            {texto: "São Tarcísio", correta: false},
+          ],
+        },
+        {
+          texto:
+            "Qual parábola Jesus usou para ensinar sobre o crescimento do Reino de Deus a partir de algo pequeno?",
+          alternativas: [
+            {texto: "Joio e do trigo", correta: false},
+            {texto: "Grão de Mostarda", correta: true},
+            {texto: "O Juíz e a Viúva", correta: false},
+            {texto: "A Ovelha Perdida", correta: false},
+          ],
+        },
+        {
+          texto: "Por que Jacinta e Francisco são considerados santos?",
+          alternativas: [
+            {texto: "Por sua vida de orção, penitência e sacrifício  ", correta: true},
+            {texto: "Por terem feitos grandes milagres, incluindo a cura de um menino que possuía condição rara ", correta: false},
+            {texto: "Morreram nas mãos de militares para defender a sua fé", correta: false},
+            {texto: "Porque eles viveram uma vida muito longa e ensinaram a muitos.", correta: false},
+          ],
+        },
+        {
+          texto: "Qual foi a famosa frase que São Francisco ouviu do crucifixo na igreja de São Damião?  ",
+          alternativas: [
+            {texto: "Vá e construa uma grande catedral.", correta: false},
+            {texto: "Francisco, vai e repara a minha casa que, como vês, está em ruínas", correta: true},
+            {texto: "Vá e ajude os pobres.", correta: false},
+            {texto: "Vá e cure os doentes", correta: false},
+          ],
+        },
+        {
+          texto: "QQual era a principal missão de São Tarcísio quando ele foi martirizado?",
+          alternativas: [
+            {texto: "São Francisco de Sales.", correta: false},
+            {texto: "São Tomás de Aquino", correta: false},
+            {texto: "São João Bosco.", correta: true},
+            {texto: "São Carlos Borromeu.", correta: false},
+          ],
+        },
+        {
+          texto: " Qual era o nome do principal mentor e professor São Domingos Sávio?",
+          alternativas: [
+            {texto: "Dois", correta: false},
+            {texto: "seis", correta: false},
+            {texto: "Quatro", correta: true},
+            {texto: "Cinco", correta: false},
+          ],
+        },
+        {
+          texto:
+            "Quem foram Francisco e Jacinta Marta ?",
+          alternativas: [
+            {texto: "Dois dos três videntes das aparições de Fátima", correta: true},
+            {texto: "Dois irmãos que se tornaram padres ", correta: false},
+            {texto: "Dois mártires de fé", correta: false},
+            {texto: "Duas Crianças que viveram no convento", correta: false},
+          ],
+        },
+        {
+          texto: "Por que São Tarcísio se recusou a entregar o que estava em suas mãos para uma multidão pagã?",
+          alternativas: [
+            {texto: "Porque era um presente valioso para o imperador.", correta: false},
+            {texto: "Porque ele carregava a Sagrada Eucaristia.", correta: true},
+            {texto: "Porque era um segredo militar dos cristãos.", correta: false},
+            {texto: "Porque ele precisava daquilo para se curar.", correta: false},
+          ],
+        },
+        {
+          texto: "Qual era a principal tarefa que Nossa Senhora pediu aos três pastorinhos?",
+          alternativas: [
+            {texto: "Ir para Roma para se encontrar com o Papa.", correta: false},
+            {texto: "Escrever um livro sobre as aparições.", correta: false},
+            {texto: "Rezar o terço todos os dias e fazer sacrifícios para a conversão dos pecadores.", correta: true},
+            {texto: " Construir uma grande igreja em Fátima.", correta: false},
+          ],
+        },
+        {
+          texto: "Qual foi a famosa promessa de Domingos Sávio, feita em seu Primeiro Concílio Eucarístico?",
+          alternativas: [
+            {texto: "A morte, mas não o pecado", correta: true},
+            {texto: "Deus é o meu Senhor. É a Ele que obedeço em primeiro lugar.", correta: false},
+            {texto: "Quero ser santo, custe o que custar", correta: true},
+            {texto: "Verso l’alto!", correta: false},
+          ],
+        },
+        {
+          texto: "A que grupo de jovens São Domingos Sávio pertenceu e ajudou a fundar, que tinha como objetivo a santidade?",
+          alternativas: [
+            {texto: "A Milícia de São Miguel Arcanjo.", correta: false},
+            {texto: "A Companhia da Imaculada Conceição.", correta: true},
+            {texto: "Os Cavaleiros da Imaculada.", correta: false},
+            {texto: "A Congregação Mariana.", correta: false}
+          ],
+        }
+
+        // (...) Demais 92 questões aqui
+      ];
+      let indiceAtual = 0;
+      let travado = false;
+      let pontuacao = 0;
+
+      function mostrarPergunta() {
+        travado = false;
+        const pergunta = perguntas[indiceAtual];
+        document.getElementById("pergunta").innerText = pergunta.texto;
+
+        const respostasDiv = document.getElementById("respostas");
+        respostasDiv.innerHTML = "";
+
+        pergunta.alternativas.forEach((alt) => {
+          const div = document.createElement("div");
+          div.classList.add("resposta");
+          div.innerText = alt.texto;
+          div.onclick = () => verificarResposta(div, alt.correta);
+          respostasDiv.appendChild(div);
+        });
+
+        document.getElementById("resultado").innerText = "";
+      }
+
+      function verificarResposta(elemento, correta) {
+        if (travado) return;
+        travado = true;
+
+        if (correta) pontuacao++;
+
+        const alternativas = document.querySelectorAll(".resposta");
+        alternativas.forEach((el) => {
+          el.onclick = null;
+          const texto = el.innerText;
+          const certo = perguntas[indiceAtual].alternativas.find(
+            (a) => a.texto === texto
+          )?.correta;
+          el.classList.add(certo ? "correta" : "errada");
+        });
+
+        document.getElementById("resultado").innerText = correta
+          ? "✅ Resposta correta!"
+          : "❌ Resposta incorreta.";
+      }
+
+      function proximaPergunta() {
+        if (indiceAtual < perguntas.length - 1) {
+          indiceAtual++;
+          mostrarPergunta();
+        } else {
+          mostrarResultadoFinal();
+        }
+      }
+
+      function voltarPergunta() {
+        if (indiceAtual > 0) {
+          indiceAtual--;
+          mostrarPergunta();
+        }
+      }
+
+      function mostrarResultadoFinal() {
+        document.getElementById("pergunta").innerText =
+          "🎉 Você concluiu o quiz!";
+        document.getElementById("respostas").innerHTML = "";
+        document.getElementById(
+          "resultado"
+        ).innerText = `Pontuação final: ${pontuacao} de ${perguntas.length}`;
+
+        const botaoReiniciar = document.createElement("button");
+        botaoReiniciar.innerText = "Reiniciar Quiz";
+        botaoReiniciar.onclick = reiniciarQuiz;
+        botaoReiniciar.classList.add("botao-reiniciar");
+        document.getElementById("respostas").appendChild(botaoReiniciar);
+      }
+
+      function reiniciarQuiz() {
+        indiceAtual = 0;
+        pontuacao = 0;
+        mostrarPergunta();
+      }
+
+      // Iniciar quiz
+      mostrarPergunta();
+    </script>
+  </body>
+</html>
